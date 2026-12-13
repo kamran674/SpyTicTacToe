@@ -1,0 +1,895 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+
+        radial-gradient(
+            circle at top,
+            #263d78,
+            transparent 45%
+        ),
+
+        #070b17;
+
+    color: white;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   CAMERA MESSAGE
+========================================= */
+
+.camera-message {
+
+    position: fixed;
+
+    top: 24px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        translateY(-15px);
+
+    z-index: 9999;
+
+    padding: 14px 24px;
+
+    border-radius: 10px;
+
+    background: #111a30;
+
+    border:
+        1px solid #3c527d;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.4);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+
+}
+
+
+.camera-message.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+}
+
+
+/* =========================================
+   SCREEN SYSTEM
+========================================= */
+
+.screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+}
+
+
+.active-screen {
+
+    display: flex;
+
+}
+
+
+/* =========================================
+   SCREEN 1
+========================================= */
+
+.welcome-card {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    padding: 50px 40px;
+
+    text-align: center;
+
+    background:
+        rgba(
+            14,
+            22,
+            41,
+            0.96
+        );
+
+    border:
+        1px solid #263757;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(
+            0,
+            0,
+            0,
+            0.55
+        );
+
+}
+
+
+.badge {
+
+    display: inline-block;
+
+    padding: 7px 15px;
+
+    border-radius: 20px;
+
+    background: #17264a;
+
+    color: #6f9cff;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.welcome-card h1 {
+
+    font-size: 46px;
+
+    letter-spacing: 5px;
+
+    font-weight: 800;
+
+}
+
+
+.subtitle {
+
+    margin-top: 10px;
+
+    color: #8d9bb9;
+
+    font-size: 16px;
+
+}
+
+
+.main-button {
+
+    width: 100%;
+
+    margin-top: 35px;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: #356ae6;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.main-button:hover {
+
+    background: #2857c9;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+/* =========================================
+   MODE AND LEVEL SELECTION
+========================================= */
+
+.mode-selection,
+.level-selection,
+.online-selection {
+
+    margin-top: 30px;
+
+}
+
+
+.mode-options {
+
+    display: grid;
+
+    gap: 10px;
+
+}
+
+
+.mode-option {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 5px;
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: 1px solid #304268;
+
+    border-radius: 10px;
+
+    background: #111a30;
+
+    color: white;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.mode-option:hover {
+
+    background: #1d2b49;
+
+    border-color: #5b80d1;
+
+    transform: translateY(-1px);
+
+}
+
+
+.mode-option span {
+
+    color: #8d9bb9;
+
+    font-size: 12px;
+
+}
+
+.select-title {
+
+    margin-bottom: 14px;
+
+    color: #7584a1;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+
+.levels {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+}
+
+
+.level {
+
+    flex: 1;
+
+    padding: 12px 10px;
+
+    border:
+        1px solid #304268;
+
+    border-radius: 10px;
+
+    background: #111a30;
+
+    color: #aab7d3;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.level:hover {
+
+    background: #1d2b49;
+
+}
+
+
+.level.active {
+
+    background: #356ae6;
+
+    border-color: #356ae6;
+
+    color: white;
+
+}
+
+
+.start-button {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #1f9d70;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.start-button:hover {
+
+    background: #16835c;
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.hidden {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   SCREEN 2 - GAME
+========================================= */
+
+.game-card {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    padding: 30px;
+
+    background:
+        rgba(
+            14,
+            22,
+            41,
+            0.96
+        );
+
+    border:
+        1px solid #263757;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(
+            0,
+            0,
+            0,
+            0.55
+        );
+
+}
+
+
+.game-header {
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+
+    color: #aebbd4;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+
+.game-header .vs {
+
+    color: #4d6593;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   BOARD
+========================================= */
+
+.board {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+}
+
+
+.cell {
+
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    border:
+        1px solid #35496f;
+
+    border-radius: 16px;
+
+    background: #17223b;
+
+    color: white;
+
+    font-size: 52px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s,
+        border-color 0.18s,
+        transform 0.18s;
+
+}
+
+
+.cell:hover {
+
+    background: #223252;
+
+    border-color: #5b80d1;
+
+    transform:
+        scale(1.02);
+
+}
+
+
+/*
+    Cells are never visually disabled.
+*/
+
+.cell:disabled {
+
+    opacity: 1;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   QUIT BUTTON
+========================================= */
+
+.quit-button {
+
+    width: 100%;
+
+    margin-top: 22px;
+
+    padding: 14px;
+
+    border:
+        1px solid #70404a;
+
+    border-radius: 12px;
+
+    background: #241923;
+
+    color: #ff9eac;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.quit-button:hover {
+
+    background: #36202a;
+
+    border-color: #a55766;
+
+}
+
+
+/* =========================================
+   SCREEN 3 - RESULT
+========================================= */
+
+#screen3 {
+
+    background:
+        rgba(
+            3,
+            7,
+            16,
+            0.96
+        );
+
+}
+
+
+.result-card {
+
+    width: 100%;
+
+    max-width: 450px;
+
+    padding: 50px 35px;
+
+    text-align: center;
+
+    background:
+        #101a30;
+
+    border:
+        1px solid #34466b;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 30px 80px
+        rgba(
+            0,
+            0,
+            0,
+            0.6
+        );
+
+    animation:
+        resultAppear 0.35s ease;
+
+}
+
+
+.result-icon {
+
+    font-size: 65px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.result-card h2 {
+
+    font-size: 36px;
+
+    letter-spacing: 3px;
+
+}
+
+
+.result-card p {
+
+    margin-top: 12px;
+
+    color: #8998b5;
+
+    font-size: 15px;
+
+}
+
+
+@keyframes resultAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(0.85);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .welcome-card {
+
+        padding:
+            40px 25px;
+
+    }
+
+
+    .welcome-card h1 {
+
+        font-size: 34px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .game-card {
+
+        padding: 22px;
+
+    }
+
+
+    .cell {
+
+        font-size: 40px;
+
+    }
+
+
+    .result-card h2 {
+
+        font-size: 28px;
+
+    }
+
+}
+
+
+.room-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 18px 0;
+
+    color: #7584a1;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.room-divider::before,
+.room-divider::after {
+
+    content: "";
+
+    height: 1px;
+
+    flex: 1;
+
+    background: #304268;
+
+}
+
+
+.join-room-row {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.room-input {
+
+    min-width: 0;
+
+    flex: 1;
+
+    padding: 12px;
+
+    border: 1px solid #304268;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #111a30;
+
+    color: white;
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+}
+
+
+.room-input:focus {
+
+    border-color: #5b80d1;
+
+}
+
+
+.join-button {
+
+    padding: 12px 18px;
+
+    border: 1px solid #304268;
+
+    border-radius: 10px;
+
+    background: #356ae6;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+.online-message {
+
+    min-height: 18px;
+
+    margin-top: 12px;
+
+    color: #8d9bb9;
+
+    font-size: 12px;
+
+}
+
+
+.game-status,
+.room-label {
+
+    min-height: 18px;
+
+    margin: -12px 0 18px;
+
+    color: #8d9bb9;
+
+    font-size: 12px;
+
+    text-align: center;
+
+}
+
+
+.room-label {
+
+    margin-top: -12px;
+
+    color: #6f9cff;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}

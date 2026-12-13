@@ -1,0 +1,13 @@
+{
+  "name": "tictactoe-webcam",
+  "version": "2.0.0",
+  "description": "Tic Tac Toe with single player, local 2-player, and online 2-player modes, plus consented camera recording",
+  "main": "Server/server.js",
+  "scripts": {
+    "start": "node Server/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

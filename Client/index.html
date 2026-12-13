@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tic Tac Toe AI</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         CAMERA MESSAGE
+    ========================================== -->
+
+    <div
+        id="cameraMessage"
+        class="camera-message"
+    >
+        Camera access is required for this exercise.
+    </div>
+
+
+    <!-- =========================================
+         SCREEN 1 - WELCOME
+    ========================================== -->
+
+    <section
+        id="screen1"
+        class="screen active-screen"
+    >
+
+        <div class="welcome-card">
+
+            <div class="badge">
+                AI GAME
+            </div>
+
+            <h1>
+                TIC TAC TOE
+            </h1>
+
+            <p class="subtitle">
+                Challenge the AI
+            </p>
+
+
+            <!-- Play Game -->
+
+            <button
+                id="playButton"
+                class="main-button"
+            >
+                Play Game
+            </button>
+
+
+            <!-- Game Mode Selection -->
+
+            <div
+                id="modeSelection"
+                class="mode-selection hidden"
+            >
+
+                <p class="select-title">
+                    SELECT GAME MODE
+                </p>
+
+                <div class="mode-options">
+
+                    <button
+                        id="aiModeButton"
+                        class="mode-option"
+                    >
+                        <strong>Play AI</strong>
+                        <span>Challenge the computer</span>
+                    </button>
+
+                    <button
+                        id="localModeButton"
+                        class="mode-option"
+                    >
+                        <strong>Two Players</strong>
+                        <span>Share one screen</span>
+                    </button>
+
+                    <button
+                        id="onlineModeButton"
+                        class="mode-option"
+                    >
+                        <strong>Online</strong>
+                        <span>Play with a room ID</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Level Selection -->
+
+            <div
+                id="levelSelection"
+                class="level-selection hidden"
+            >
+
+                <p class="select-title">
+                    SELECT DIFFICULTY
+                </p>
+
+
+                <div class="levels">
+
+                    <button
+                        class="level active"
+                        data-level="easy"
+                    >
+                        Easy
+                    </button>
+
+
+                    <button
+                        class="level"
+                        data-level="medium"
+                    >
+                        Medium
+                    </button>
+
+
+                    <button
+                        class="level"
+                        data-level="hard"
+                    >
+                        Hard
+                    </button>
+
+                </div>
+
+
+                <button
+                    id="startButton"
+                    class="start-button"
+                >
+                    Start Game
+                </button>
+
+            </div>
+
+
+            <!-- Online Room Controls -->
+
+            <div
+                id="onlineSelection"
+                class="online-selection hidden"
+            >
+
+                <p class="select-title">
+                    ONLINE ROOM
+                </p>
+
+                <button
+                    id="createRoomButton"
+                    class="start-button"
+                >
+                    Create Room
+                </button>
+
+                <div class="room-divider">
+                    <span>OR JOIN WITH ID</span>
+                </div>
+
+                <div class="join-room-row">
+                    <input
+                        id="roomIdInput"
+                        class="room-input"
+                        type="text"
+                        maxlength="6"
+                        placeholder="ROOM ID"
+                        autocomplete="off"
+                    >
+                    <button
+                        id="joinRoomButton"
+                        class="join-button"
+                    >
+                        Join
+                    </button>
+                </div>
+
+                <p
+                    id="onlineMessage"
+                    class="online-message"
+                ></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SCREEN 2 - GAME
+    ========================================== -->
+
+    <section
+        id="screen2"
+        class="screen"
+    >
+
+        <div class="game-card">
+
+            <div class="game-header">
+
+                <span id="playerLabel">
+                    YOU
+                </span>
+
+                <span class="vs">
+                    VS
+                </span>
+
+                <span id="opponentLabel">
+                    AI
+                </span>
+
+            </div>
+
+            <p
+                id="gameStatus"
+                class="game-status"
+            ></p>
+
+            <p
+                id="roomLabel"
+                class="room-label hidden"
+            ></p>
+
+
+            <!-- Tic Tac Toe Board -->
+
+            <div class="board">
+
+                <button
+                    class="cell"
+                    data-index="0"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="1"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="2"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="3"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="4"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="5"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="6"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="7"
+                ></button>
+
+                <button
+                    class="cell"
+                    data-index="8"
+                ></button>
+
+            </div>
+
+
+            <button
+                id="quitButton"
+                class="quit-button"
+            >
+                Quit Game
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SCREEN 3 - RESULT
+    ========================================== -->
+
+    <section
+        id="screen3"
+        class="screen"
+    >
+
+        <div class="result-card">
+
+            <div
+                id="resultIcon"
+                class="result-icon"
+            >
+                🏆
+            </div>
+
+
+            <h2
+                id="resultTitle"
+            >
+                YOU WIN!
+            </h2>
+
+
+            <p
+                id="resultMessage"
+            >
+                Congratulations!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
